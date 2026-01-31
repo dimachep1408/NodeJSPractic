@@ -5,7 +5,7 @@ export type User = Prisma.UserGetPayload<{}>;
 export type UserWithoutPassword = Omit<Prisma.UserGetPayload<{}>, "password">;
 export type LoginUser = Omit<
 	Prisma.UserGetPayload<{}>,
-	"firstname" | "secondName" | "avatar" | "isAdmin"
+	"firstname" | "secondName" | "avatar" | "isAdmin" | "id" | "firstName"
 >;
 
 export type Email = { email: string };
@@ -28,7 +28,7 @@ export interface ServiceContract {
 
 export interface ControllerContract {
 	registration: (
-		req: Request<object, CreateUser | string, CreateUser, object>,
+		req: Request<object, CreateUser  | string, CreateUser, object>,
 		res: Response<CreateUser | string>,
 	) => Promise<void>;
 	login: (

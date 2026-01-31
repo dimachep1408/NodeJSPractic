@@ -22,17 +22,13 @@ export const postService: ServiceContract = {
 			boolFilter = false;
 		}
 
-		// Перевіряємо на валідність query даних, та повідомляємо користовачу коли він вказав щось не так
 		if (isNaN(numberSkip)) {
-			// res.status(400).json("skip must be a number!")
 			return "error";
 		}
 		if (isNaN(numberTake)) {
-			// res.status(400).json("take must be a number!")
 			return "error";
 		}
 		if (!(typeof boolFilter === "boolean")) {
-			// res.status(400).json("fitler must be a boolean")
 			return "error";
 		}
 

@@ -4,6 +4,7 @@ import type { RepositoryContract } from "./User.types";
 
 export const UserRepository: RepositoryContract = {
 	registration: async (UserData) => {
+		console.log(UserData.password)
 		UserData.password = await hash(UserData.password, 10);
 		const user = client.user.create({
 			data: UserData,

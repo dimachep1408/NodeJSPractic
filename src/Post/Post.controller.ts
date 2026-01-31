@@ -11,7 +11,6 @@ export const postController: ControllerContract = {
 
 		const response = await postService.getSplicedPosts(skip, take, filter);
 
-		// Повертаємо успіх зі зрізаним масивом постів
 		res.status(200).json(response);
 	},
 	getPostById: async (req, res) => {

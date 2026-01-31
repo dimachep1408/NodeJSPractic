@@ -3,9 +3,12 @@ import { UserService } from "./user.service";
 
 export const UserController: ControllerContract = {
 	registration: async (req, res) => {
-		const body = req.body;
+		const {firstName, secondName, email, password} = req.body;
+		console.log(firstName)
+		console.log(req.body)
+		const userData = {firstName, secondName, email, password, avatar: "standart_avatar.png"}
 
-		const response = await UserService.registration(body);
+		const response = await UserService.registration(userData);
 
 		if (typeof response === "string") {
 			res.status(400).json(response);
@@ -15,14 +18,13 @@ export const UserController: ControllerContract = {
 		res.status(200).json(response);
 	},
 	login: async (req, res) => {
-		const body = req.body;
+		const {email, password} = req.body;
 
-		const response = await UserService.login(body);
+		const userData = { email, password }
+		console.log(userData)
 
-		if (typeof response === "string") {
-			res.status(400).json(response);
-			return;
-		}
+		const response = await UserService.login(userData);
+
 
 		res.status(200).json(response);
 	},
