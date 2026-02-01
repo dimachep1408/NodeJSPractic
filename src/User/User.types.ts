@@ -20,7 +20,7 @@ export interface RepositoryContract {
 }
 
 export interface ServiceContract {
-	registration: (UserData: CreateUser) => Promise<CreateUser| string>;
+	registration: (UserData: CreateUser) => Promise<string>;
 	login: (UserData: LoginUser) => Promise<string>;
 	me: (JWT: string) => Promise<UserWithoutPassword | string | null>;
 	getById: (userId: number) => Promise<User | string | null>;
@@ -29,7 +29,7 @@ export interface ServiceContract {
 export interface ControllerContract {
 	registration: (
 		req: Request<object, CreateUser  | string, CreateUser, object>,
-		res: Response<CreateUser | string>,
+		res: Response<string>,
 	) => Promise<void>;
 	login: (
 		req: Request<object, LoginUser | string, LoginUser>,

@@ -10,11 +10,6 @@ export const UserController: ControllerContract = {
 
 		const response = await UserService.registration(userData);
 
-		if (typeof response === "string") {
-			res.status(400).json(response);
-			return;
-		}
-
 		res.status(200).json(response);
 	},
 	login: async (req, res) => {

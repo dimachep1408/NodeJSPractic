@@ -7,8 +7,14 @@ import { UserRepository } from "./user.repository";
 export const UserService: ServiceContract = {
 	registration: async (UserData) => {
 		const user = await UserRepository.registration(UserData);
-
-		return user
+		
+		if (typeof user === "string") {
+			return user;
+		}
+		
+		return  sign({ email: user.email }, ENV.SECRET_KEY, {
+			expiresIn: "30d",
+		});
 	},
 	login: async (UserData) => {
 		const user = await UserRepository.login(UserData);
@@ -20,7 +26,7 @@ export const UserService: ServiceContract = {
 		}
 
 		return  sign({ email: user.email }, ENV.SECRET_KEY, {
-			expiresIn: "7d",
+			expiresIn: "30d",
 		});
 	},
 	me: async (JWT) => {
