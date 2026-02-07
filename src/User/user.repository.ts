@@ -34,7 +34,7 @@ export const UserRepository: RepositoryContract = {
 		return user;
 	},
 	me: async (UserEmail) => {
-		const user = await client.user.findUnique({ where: { email: UserEmail } });
+		const user = await client.user.findUnique({ where: { email: UserEmail }, include:{createdPosts: true, likedPosts: true} });
 		if (user === null) {
 			return "user not found";
 		}
